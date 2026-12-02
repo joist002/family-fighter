@@ -572,8 +572,8 @@ var CHARS={
     atkCd:.35,skills:[['火焰蘋果',6],['火焰斗篷',10],['懸掛指火',9]],ult:'召喚大野狼',btn:['蘋果','斗篷','指火'],
     desc:['做出巨大火焰蘋果拋過去，落地炸成小蘋果','斗篷燒起來：碰到她的人會被燙，自己受到的傷害變少','跳起來單手抓住天花板 3 秒，用手指往下射火焰光線，可以左右移動'],udesc:'召喚大野狼：有自己的血條，會一直追著對手用爪子抓'},
   candy:{key:'candy',name:'芯芯-糖果公主',tag:'糖果魔法・滑冰',color:'#ff5fb7',light:'#ffd1ec',h:262,speed:400,jump:1000,grav:2300,dbl:false,natural:1,headY:.84,headX:0,ultFreeze:1.4,
-    atkCd:.4,skills:[['糖果巨槌',7],['蝴蝶緞帶',9],['四重糖果',8]],ult:'糖果龍捲風',btn:['巨槌','緞帶','糖果'],
-    desc:['棒棒糖魔法棒變成大槌子，重重砸下去，糖晶四處飛濺（不能防禦）','蝴蝶緞帶飛出去把對手包成禮物 2 秒，對手狂按可以掙脫','連續丟出四顆糖果，一顆比一顆大、飛得一顆比一顆遠'],udesc:'糖果龍捲風慢慢追著對手跑，越靠近中間越痛，還會吃太多糖中毒變慢。手指跟著亮光繞圈，就會噴出更多糖果'},
+    atkCd:.4,skills:[['糖果巨槌',7],['蝴蝶緞帶',9],['糖果龍捲風',12]],ult:'糖果流星雨',btn:['巨槌','緞帶','龍捲風'],
+    desc:['棒棒糖魔法棒變成大槌子，重重砸下去，糖晶四處飛濺（不能防禦）','蝴蝶緞帶飛出去把對手包成禮物 2 秒，對手狂按可以掙脫','糖果龍捲風慢慢追著對手跑，越靠近中間越痛，還會吃太多糖變慢。手指跟著亮光繞圈，就會噴出更多糖果'],udesc:'天上下起糖果流星雨，追著對手砸。手指在自己這邊一直往下滑，像下雨一樣；越多根手指一起滑，流星越多'},
   ranger:{key:'ranger',name:'菠菠-藍衣戰士',tag:'格鬥家・召喚巨大機器人',color:'#2a6cff',light:'#bfe2ff',h:262,speed:330,jump:1000,grav:2300,dbl:false,natural:1,headY:.84,headX:0,ultFreeze:1.5,ultImg:'rgMech',
     atkCd:.5,skills:[['藍色昇龍拳',7],['空中連段',8],['胸口雷射',10]],ult:'巨大機器人',btn:['昇龍','連段','雷射'],
     desc:['藍色火焰昇龍拳，再按一次接下一段，最多三段，一次比一次高','跳到對手面前，在空中連續拳腳，最後一腳把人踢下去','胸口射出雷射光，手指按著不放往上下滑，光線就跟著移動'],udesc:'召喚巨大機器人、跳進駕駛艙：12 秒內換成機器人的鑽頭、肩砲和綠色巨砲，機器人有自己的血條'},
@@ -853,7 +853,7 @@ function resolveClashes(){const P=G.proj;
   for(const m of G.minions)for(const q of P){if(q.o!==m.o&&!q.dead&&q.pow&&Math.abs(q.x-m.x)<45&&q.y>GY-130){q.dead=true;m.life=0;clash(m.x,GY-60,false);}}
   G.proj=P.filter(q=>!q.dead);}
 
-var MOVERS=['cd0','cdHammer','cdRibbon','cdThrow','cdUlt','rg0','rgDP','rgAir','rgLaser','rgUlt','rgOut','rgM1','rgM2','rgM3','ni0','ni1','ni2','ni3','niUlt','beast0','li0','li1','li2','li3','liUlt','bpKick','bpDragon','bpX','bpXAir','bpWheel','bpCounter','bpUlt','bpStance','bpExtend','bsUlt','bsSpin','bsSpinUp','bsLeap','bsBite','bs0','xmUlt','xmTail','momCharge','tpBow','tpSpin','tpUlt','tpNeedle','saboMill','saboArm','saboThrow','saboUlt','gmRide','gmToss','gmUlt','gmDome','gmCook','knightStorm','beastSpin','iceRub','tt1','tt2','tt3','ttStab','ttUlt','blue1','blue3','blueUlt','beastT2','beastT3','beast3','iceDash','ice2','ultLeap','knight3','papa2','papa3','papaRush','uncle1','uncleThrow'];
+var MOVERS=['cd0','cdHammer','cdRibbon','cdTwist','cdMeteor','rg0','rgDP','rgAir','rgLaser','rgUlt','rgOut','rgM1','rgM2','rgM3','ni0','ni1','ni2','ni3','niUlt','beast0','li0','li1','li2','li3','liUlt','bpKick','bpDragon','bpX','bpXAir','bpWheel','bpCounter','bpUlt','bpStance','bpExtend','bsUlt','bsSpin','bsSpinUp','bsLeap','bsBite','bs0','xmUlt','xmTail','momCharge','tpBow','tpSpin','tpUlt','tpNeedle','saboMill','saboArm','saboThrow','saboUlt','gmRide','gmToss','gmUlt','gmDome','gmCook','knightStorm','beastSpin','iceRub','tt1','tt2','tt3','ttStab','ttUlt','blue1','blue3','blueUlt','beastT2','beastT3','beast3','iceDash','ice2','ultLeap','knight3','papa2','papa3','papaRush','uncle1','uncleThrow'];
 var NAGS=['寫功課！','刷牙！','吃青菜！','早點睡！','收玩具！','不要看手機！','快一點！','穿外套！'];
 function frontBox(p,w,dmg,kbx,kby,fx){const f=p.face;
   if(typeof fx==='string'){box(p,{x1:p.x+f*10,x2:p.x+f*(10+w),y1:p.y-250,y2:p.y-20,dmg,kbx:f*kbx,kby});G.parts.push({type:'punch',x:p.x+f*(fx==='up'?70:108),y:p.y-(fx==='up'?265:208)*CS,f,up:fx==='up',life:.2,max:.2,c:p.d.color});return;}
@@ -909,16 +909,11 @@ const ACTS={
       if(!a.n&&a.t>=.3){a.n=1;play('ewind',.5,1.8);tone(1500,.08,'sine',2400,.04);
         shoot(p,{kind:'cdrib',x:p.x+f*60,y:p.y-150,vx:f*1150,vy:0,r:50,dmg:1,kbx:0,kby:0,life:.6,pw:1,t0:G.time,extra:u=>cdWrap(u,p)});}}},
   // 招式3 四重糖果: four candies of growing size, each thrown on a longer, higher arc
-  cdThrow:{dur:1.0,at:0,slow:0,lock:true,fire(p){p.act.n=0;},tick(p){const a=p.act,f=p.face,T=[.25,.42,.58,.75];p.vx=0;
-      while(a.n<4&&a.t>=T[a.n]){const i=a.n++,C=CD_THROW[i],x0=p.x+f*55,y0=p.y-150,g=1500,vy=-Math.sqrt(2*g*C.h),tt=(-vy+Math.sqrt(vy*vy+2*g*(GY-40-y0)))/g;
-        shoot(p,{kind:'cdcandy',ck:C.k,cs:C.s,x:x0,y:y0,vx:f*C.d/tt,vy,grav:g,r:18+C.s*26,dmg:C.dmg,kbx:f*(120+i*60),kby:-200-i*60,life:2,pw:1+(i>1),t0:G.time,spin:(f*(5+i*2)),
-          upd:q=>{if(q.y>GY-30){q.life=0;cdLand(q);}},pop:q=>cdFx('fhit',q.x,q.y,.45+q.cs*.35,f,.3)});
-        play('whoosh'+(2+i),.4,1.3-i*.08);tone(900+i*120,.05,'triangle',1500,.03);}}},
-  // 大招 糖果龍捲風 (circle QTE): a tornado of candy chases the enemy; follow the glowing light around the swirl to spray candies
-  cdUlt:{dur:99,at:0,slow:0,lock:true,fire(p){const a=p.act;a.ph='start';a.th=-Math.PI/2;a.prog=0;a.loops=0;a.em=0;a.fd=0;a.on=0;p.inv=.8;play('emagic3',.8,1.2);play('ewind',.7,.8);},
+  // 招式3 糖果龍捲風 (circle QTE): a tornado of candy chases the enemy; follow the glowing light around the swirl to spray candies
+  cdTwist:{dur:99,at:0,slow:0,lock:true,fire(p){const a=p.act;a.ph='start';a.th=-Math.PI/2;a.prog=0;a.loops=0;a.em=0;a.fd=0;a.on=0;play('emagic3',.8,1.2);play('ewind',.7,.8);},
     tick(p,dt){const a=p.act,t=a.t,f=p.face;p.vx=0;
       if(a.ph==='start'){if(!a.sp&&t>=.35){a.sp=1;G.cdTor={o:p,x:Math.max(80,Math.min(VW-80,p.x+f*200)),k:1.6,t:0,ph:'start',tk:0};play('ewind',.9,.6);G.shake=Math.max(G.shake,.3);}
-        if(t>=.75){a.ph='loop';a.lt=t;G.cdTor&&(G.cdTor.ph='loop');cdUltLayer(p);}return;}
+        if(t>=.75){a.ph='loop';a.lt=t;G.cdTor&&(G.cdTor.ph='loop');cdTwLayer(p);}return;}
       if(a.ph==='loop'){const lt=t-a.lt,R=CD_RING.r,C=cdRingC(p);
         a.th+=CD_RING.w*Math.PI*2*dt;   // the guide light runs clockwise around the ring
         let on=false,circ=false;
@@ -928,9 +923,20 @@ const ACTS={
         else a.pa=null;
         a.on=on;if(on){a.prog+=CD_RING.w*Math.PI*2*dt;if(a.prog>=Math.PI*2){a.prog-=Math.PI*2;a.loops++;cdLoopBurst(p,a);}}
         a.em+=dt*(on?14:circ?5:1.5);while(a.em>=1){a.em--;cdSpray(p,on?1:.8);}
-        if(lt>CD_ULT_T){a.ph='end';a.et=t;gHide('cdUltL');if(G.cdTor&&G.cdTor.o===p){G.cdTor.ph='end';G.cdTor.et=0;}play('ewind',.5,1.4);}return;}
+        if(lt>CD_TW_T){a.ph='end';a.et=t;gHide('cdTwL');if(G.cdTor&&G.cdTor.o===p){G.cdTor.ph='end';G.cdTor.et=0;}play('ewind',.5,1.4);}return;}
       if(t-a.et>.75){p.act=null;}},
-    end(p){gHide('cdUltL');}},
+    end(p){gHide('cdTwL');}},
+  // 大招 糖果流星雨: slide fingers down on your half of the screen like falling rain (more fingers, more meteors);
+  // candy meteors rain down around the enemy and follow them
+  cdMeteor:{dur:99,at:0,slow:0,lock:true,fire(p){const a=p.act;a.ph='start';a.n=0;a.auto=0;a.sw=0;p.inv=.6;play('emagic3',.8,1.3);play('ewind',.6,1.1);},
+    tick(p,dt){const a=p.act,t=a.t;p.vx=0;
+      if(a.ph==='start'){if(t>=.35){a.ph='rain';a.rt=t;cdMetLayer(p);G.flash=.1;G.flashCol='#ffd1ec';}return;}
+      if(a.ph==='rain'){const rt=t-a.rt;
+        a.auto+=dt*(cpuIs(p)?6:1.6);while(a.auto>=1){a.auto--;cdMeteorDrop(p,a);}   // a light drizzle even without swiping
+        a.cool=(a.cool||0)-dt;while(a.sw>0&&a.cool<=0){a.sw--;a.cool+=.06;cdMeteorDrop(p,a);}   // swipes queue up; at most ~16 meteors a second
+        if(rt>CD_MET_T){a.ph='end';a.et=t;gHide('cdMetL');}return;}
+      if(t-a.et>.4)p.act=null;},
+    end(p){gHide('cdMetL');}},
   // ---------- 菠菠 藍衣戰士: 波動拳・三段昇龍・空中連段・胸口雷射・巨大機器人 ----------
   // 普攻 藍色波動拳: a blue fireball flies straight ahead
   rg0:{dur:.62,at:0,slow:0,lock:true,fire(p){p.act.n=0;},tick(p){const a=p.act,f=p.face;p.vx=0;
@@ -1834,7 +1840,7 @@ function tryAct(p,a){const d=p.d;
   if(p.cd[a]>0)return;p.cd[a]=a===0?d.atkCd:d.skills[a-1][1];
   if(a>0)voice(p,a);
   if(d.key==='ice'&&a===2&&p.fly>0){startAct(p,'iceDash');return;}
-  startAct(p,d.key==='candy'?['cd0','cdHammer','cdRibbon','cdThrow'][a]:d.key==='ranger'?['rg0','rgDP','rgAir','rgLaser'][a]:d.key==='nini'?['ni0','ni1','ni2','ni3'][a]:d.key==='lion'?['li0','li1','li2','li3'][a]:d.key==='grandma'?['gm0','gmDome','gmToss','gmRide'][a]:d.key==='sabo'?['sabo0','saboMill','saboArm','saboThrow'][a]:d.key==='tpgma'?['tp0','tpBow','tpSpin','tpNeedle'][a]:d.key==='mermaid'?['xm0','xmFish','xmBubble','xmTail'][a]:d.key==='shark'?['bs0','bsBanana','bsSpin','bsDive'][a]:d.key==='pirate'?(p.onGround?['bp0','bpX','bpKick','bpDragon']:['bp0','bpXAir','bpWheel','bpDragon'])[a]:d.key+a);
+  startAct(p,d.key==='candy'?['cd0','cdHammer','cdRibbon','cdTwist'][a]:d.key==='ranger'?['rg0','rgDP','rgAir','rgLaser'][a]:d.key==='nini'?['ni0','ni1','ni2','ni3'][a]:d.key==='lion'?['li0','li1','li2','li3'][a]:d.key==='grandma'?['gm0','gmDome','gmToss','gmRide'][a]:d.key==='sabo'?['sabo0','saboMill','saboArm','saboThrow'][a]:d.key==='tpgma'?['tp0','tpBow','tpSpin','tpNeedle'][a]:d.key==='mermaid'?['xm0','xmFish','xmBubble','xmTail'][a]:d.key==='shark'?['bs0','bsBanana','bsSpin','bsDive'][a]:d.key==='pirate'?(p.onGround?['bp0','bpX','bpKick','bpDragon']:['bp0','bpXAir','bpWheel','bpDragon'])[a]:d.key+a);
   if(d.key==='beast'&&a===1)p.tri={n:1,until:G.time+1.3};
 }
 function startAct(p,type){const def=ACTS[type];let bsSt=0;if(type==='bs0'){bsSt=G.time-(p.anim.bsT||-9)<.75&&!p.anim.bsS?1:0;p.anim.bsS=bsSt;p.anim.bsT=G.time;}
@@ -1848,7 +1854,7 @@ function startUlt(p){p.meter=0;p.ultT=7;p.act=null;G.freeze=p.d.ultFreeze||1.15;
     if(p.d.key==='tpgma'){startAct(p,'tpUlt');p.inv=1;return;}
     if(p.d.key==='mermaid'){startAct(p,'xmUlt');p.inv=1;return;}
     if(p.d.key==='shark'){p.sub=0;startAct(p,'bsUlt');p.inv=1;return;}
-    if(p.d.key==='candy'){startAct(p,'cdUlt');return;}
+    if(p.d.key==='candy'){startAct(p,'cdMeteor');return;}
     if(p.d.key==='ranger'){startAct(p,'rgUlt');return;}
     if(p.d.key==='nini'){startAct(p,'niUlt');p.inv=.6;return;}
     if(p.d.key==='lion'){startAct(p,'liUlt');p.inv=1;return;}
@@ -1976,7 +1982,7 @@ var AI_LV=[null,{react:.6,aggr:.32,dodge:.12,skill:.22,idle:.4},{react:.34,aggr:
 var AI_LVNAME=['玩家','電腦・簡單','電腦・普通','電腦・困難'];
 var AI_RANGE={candy:400,ranger:380,nini:420,lion:200,pirate:230,shark:160,mermaid:420,tpgma:170,sabo:150,grandma:150,tt:175,blue:150,knight:150,beast:150,uncle:120,papa:150,fairy:420,ice:430,mom:380};
 // when each skill is worth using: [min distance, max distance] or a special rule
-var AI_SK={candy:[[0,230],[150,650],[200,800]],ranger:[[0,200],[120,520],[150,900]],nini:[[220,760],[0,200],[0,700]],lion:[[0,460],[0,300],[0,520]],pirate:[[80,520],[0,240],[180,820]],shark:[[100,520],[0,430],[0,320]],mermaid:[[0,800],[0,650],[0,230]],tpgma:[[0,280],[200,700],[300,900]],sabo:[[0,200],[0,170],[120,420]],grandma:[[0,260],[260,900],[140,800]],tt:[[100,620],[0,220],[60,320]],blue:[[120,520],[220,900],[0,220]],knight:[[0,230],[150,700],[60,420]],beast:[[0,190],[120,380],[180,520]],uncle:[[0,260],[0,170],[0,140]],papa:[[220,800],[0,240],[0,9999]],
+var AI_SK={candy:[[0,230],[150,650],[0,520]],ranger:[[0,200],[120,520],[150,900]],nini:[[220,760],[0,200],[0,700]],lion:[[0,460],[0,300],[0,520]],pirate:[[80,520],[0,240],[180,820]],shark:[[100,520],[0,430],[0,320]],mermaid:[[0,800],[0,650],[0,230]],tpgma:[[0,280],[200,700],[300,900]],sabo:[[0,200],[0,170],[120,420]],grandma:[[0,260],[260,900],[140,800]],tt:[[100,620],[0,220],[60,320]],blue:[[120,520],[220,900],[0,220]],knight:[[0,230],[150,700],[60,420]],beast:[[0,190],[120,380],[180,520]],uncle:[[0,260],[0,170],[0,140]],papa:[[220,800],[0,240],[0,9999]],
   mom:[[150,700],[0,9999],[150,600]],fairy:[[150,700],[0,520],['heal']],ice:[[150,800],['escape'],['fly']]};
 function aiThink(p,dt){const L=AI_LV[G.cpu],inp=IN[p.idx],o=opp(p);if(!L||!o)return;const ai=p.ai||(p.ai={next:.4,move:0,my:0,holdA:-1,holdT:0});
   inp.kx=0;inp.ky=0;
@@ -2902,8 +2908,9 @@ function niPose(p){const a=p.act,an=p.anim;
   return['idle',(G.time*7|0)%8];}
 /* ---------- 芯芯 糖果公主 (candy) helpers ---------- */
 // 四重糖果: distance / peak height (world units), size, damage, sprite
-var CD_THROW=[{d:260,h:90,s:.55,dmg:2,k:'fca'},{d:400,h:140,s:.75,dmg:2.5,k:'fcb'},{d:560,h:190,s:.95,dmg:3,k:'fcc'},{d:760,h:250,s:1.25,dmg:4,k:'fcd'}];
-var CD_RING={r:112,w:.85},CD_ULT_T=4.6,CD_WRAP=2;   // QTE ring radius (world), laps per second; tornado time; ribbon time
+// 糖果流星雨 meteors: sprite, size, damage (small ones are commoner)
+var CD_MET=[{k:'fca',s:.55,dmg:1.1},{k:'fcb',s:.7,dmg:1.5},{k:'fcc',s:.85,dmg:1.9},{k:'fcd',s:1.05,dmg:2.6}],CD_MET_T=4,CD_MET_MAX=40;
+var CD_RING={r:112,w:.85},CD_TW_T=3.2,CD_WRAP=2;   // QTE ring radius (world), laps per second; tornado time; ribbon time
 G.cdfx=[];G.cdTor=null;G.cdBits=[];
 function cdFx(key,x,y,k,f,life,o){G.cdfx.push(Object.assign({key,x,y,k,f:f||1,t:0,life:life||.4},o||{}));}
 function cdDraw(key,idx,x,y,kx,ky,alpha,rot){const A=ANIM.candy,im=A&&A.img[key];if(!im||!im.complete||!im.naturalWidth)return;const fr=A.f[key]&&A.f[key][idx|0];if(!fr)return;const s=1/A.px;
@@ -2914,20 +2921,32 @@ function cdWrap(u,p){if(u.ko||u.ccImm>0||ultBusy(u)){pop(u.x,u.y-300,'沒綁到�
 function cdUnwrap(u){if(!(u.wrap>0))return;u.wrap=0;cdFx('fre',u.x,u.y-(u.d.h*.48),cdWrapK(u),u.face,.4);play('whoosh4',.5,1.5);burst(u.x,u.y-120,'#ffc4e6',10,'glint');}
 function cdWrapK(u){const A=ANIM.candy;return Math.max(.6,u.d.h*1.25/(350/A.px));}
 // a candy from 四重糖果 lands: small candy burst, splash damage if the enemy is close
-function cdLand(q){if(q.spent)return;q.spent=true;cdFx('fhit',q.x,GY-50,.45+q.cs*.4,1,.32);play('light2',.4,1.4);
+function cdLand(q){if(q.spent)return;q.spent=true;cdFx('fhit',q.x,GY-45,.5+q.cs*.5,1,.32);play('light2',.35,1.2+Math.random()*.5);G.shake=Math.max(G.shake,.06+q.cs*.08);
   const o=opp(q.o);if(o&&!o.ko&&o.inv<=0&&Math.abs(o.x-q.x)<55+q.cs*60&&o.y>GY-120)hit(o,q.o,q.dmg*.7,Math.sign(o.x-q.x||1)*160,-180);}
 // sugar poison (糖尿病): 5 s, 1 HP a second, walking slowed
-function cdSugar(u,by){if(u.ko)return;const fresh=!(u.sugar>0);u.sugar=5;u.poison=Math.max(u.poison||0,5);u.poisonT=u.poisonT||.5;u.poisonD=.5;u.poisonBy=by.idx;if(fresh)pop(u.x,u.y-300,'糖太多了！','#d79bff');}
+function cdSugar(u,by,sec){if(u.ko)return;sec=sec||5;const fresh=!(u.sugar>0);u.sugar=Math.max(u.sugar||0,sec);u.poison=Math.max(u.poison||0,sec);u.poisonT=u.poisonT||.5;u.poisonD=.5;u.poisonBy=by.idx;if(fresh)pop(u.x,u.y-300,'糖太多了！','#d79bff');}
 function cdRingC(p){return{x:p.idx===0?VW*.25:VW*.75,y:215};}
 function cdSpray(p,k){const T=G.cdTor;if(!T)return;const a=rnd(-Math.PI*.95,-Math.PI*.05),sp=rnd(380,820)*k;
   G.cdBits.push({o:p,x:T.x+rnd(-40,40),y:GY-rnd(80,300)*T.k/1.6,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*.8,t:0,life:rnd(1,1.6),key:Math.random()<.5?'fca':'fcb',rot:rnd(0,6),vr:rnd(-10,10),s:rnd(.32,.5)});}
-function cdLoopBurst(p,a){const T=G.cdTor;if(!T)return;T.k=Math.min(2.3,T.k+.14);for(let i=0;i<12;i++)cdSpray(p,1.1);
+function cdLoopBurst(p,a){const T=G.cdTor;if(!T)return;T.k=Math.min(2.1,T.k+.14);for(let i=0;i<12;i++)cdSpray(p,1.1);
   G.parts.push({type:'ring',x:T.x,y:GY-180,life:.4,max:.4,c:'#ff9ad0',r:240});play('emagic',.5,1.6+a.loops*.06);tone(1000+a.loops*160,.08,'triangle',1900,.05);G.shake=Math.max(G.shake,.18);}
-function cdUltLayer(p){if(cpuIs(p))return;const L=gLayer('cdUltL',false,p.idx);
-  const at=e=>{const a=p.act;if(!a||a.type!=='cdUlt')return null;a.fx=e.clientX/sc;a.fy=e.clientY/sc;return a;};
+function cdTwLayer(p){if(cpuIs(p))return;const L=gLayer('cdTwL',false,p.idx);
+  const at=e=>{const a=p.act;if(!a||a.type!=='cdTwist')return null;a.fx=e.clientX/sc;a.fy=e.clientY/sc;return a;};
   L.onpointerdown=e=>{e.preventDefault();const a=at(e);if(a){a.fd=1;a.pa=null;}};
   L.onpointermove=e=>{const a=at(e);};
-  L.onpointerup=L.onpointercancel=e=>{const a=p.act;if(a&&a.type==='cdUlt'){a.fd=0;a.pa=null;}};}
+  L.onpointerup=L.onpointercancel=e=>{const a=p.act;if(a&&a.type==='cdTwist'){a.fd=0;a.pa=null;}};}
+// 流星雨 layer: every finger sliding down ~40 px drops one meteor (multi-touch: 4 fingers = 4 times the rain)
+function cdMetLayer(p){if(cpuIs(p))return;const L=gLayer('cdMetL',false,p.idx),F={};
+  const ok=()=>p.act&&p.act.type==='cdMeteor'&&p.act.ph==='rain';
+  L.onpointerdown=e=>{e.preventDefault();F[e.pointerId]=e.clientY;};
+  L.onpointermove=e=>{if(!ok()||F[e.pointerId]==null)return;const y=e.clientY;if(y<F[e.pointerId])F[e.pointerId]=y;
+    else if(y-F[e.pointerId]>40){F[e.pointerId]=y;p.act.sw++;p.act.fing=(p.act.fing||[]).concat([{x:e.clientX/sc,y:y/sc,t:G.time}]).slice(-12);}};
+  L.onpointerup=L.onpointercancel=e=>{delete F[e.pointerId];};}
+function cdMeteorDrop(p,a){if(a.n>=CD_MET_MAX)return;a.n++;const o=opp(p),C=CD_MET[Math.random()<.4?0:Math.random()<.5?1:Math.random()<.6?2:3],
+    tx=Math.max(40,Math.min(VW-40,(o?o.x+(o.vx||0)*.35:VW/2)+rnd(-110,110))),dir=Math.random()<.5?-1:1,x0=tx-dir*rnd(160,320),y0=-60,T=rnd(.55,.8);
+  shoot(p,{kind:'cdmeteor',ck:C.k,cs:C.s,x:x0,y:y0,vx:(tx-x0)/T,vy:(GY-40-y0)/T,r:22+C.s*24,dmg:C.dmg,kbx:dir*90,kby:-150,life:1.4,pw:0,t0:G.time,spin:dir*rnd(6,12),
+    upd:q=>{if(q.y>GY-35){q.life=0;cdLand(q);}},pop:q=>cdFx('fhit',q.x,q.y,.45+q.cs*.4,dir,.3)});
+  if(Math.random()<.5)play('whoosh'+(1+((Math.random()*6)|0)),.25,1.6);}
 function cdStep(dt){G.cdfx=(G.cdfx||[]).filter(q=>(q.t+=dt)<q.life);
   for(const p of G.players){if(p.wrap>0){p.wrapT=(p.wrapT||0)+dt;p.stun=Math.max(p.stun,.12);p.act=null;p.vx*=1-Math.min(1,dt*8);
       if(cpuIs(p)&&Math.random()<dt*4)p.wrap-=.2;
@@ -2935,13 +2954,13 @@ function cdStep(dt){G.cdfx=(G.cdfx||[]).filter(q=>(q.t+=dt)<q.life);
     if(p.sugar>0){p.sugar=Math.max(0,p.sugar-dt);if(Math.random()<dt*6)G.parts.push({type:'dot',x:p.x+rnd(-40,40),y:p.y-rnd(60,200),vx:rnd(-20,20),vy:rnd(-90,-40),g:0,life:.7,max:.7,c:Math.random()<.5?'#d79bff':'#ffb3e0',s:rnd(5,9)});}}
   // tornado: chases the enemy; the closer to its middle, the more it hurts (and the sugar poison)
   const T=G.cdTor;if(T){T.t+=dt;const p=T.o,o=opp(p);
-    if(T.ph!=='end'&&(p.ko||!p.act||p.act.type!=='cdUlt')){T.ph='end';T.et=0;}
+    if(T.ph!=='end'&&(p.ko||!p.act||p.act.type!=='cdTwist')){T.ph='end';T.et=0;}
     if(T.ph==='end'){T.et+=dt;if(T.et>.7)G.cdTor=null;}
     else{if(o&&!o.ko&&T.ph==='loop'){const dx=o.x-T.x;T.x+=Math.sign(dx)*Math.min(Math.abs(dx),(130+(p.act&&p.act.loops||0)*18)*dt);
         T.tk-=dt;const d=Math.abs(o.x-T.x),reach=T.k/1.6,inAir=o.y<GY-T.k*230;
         if(d<220*reach&&!inAir)o.vx+=Math.sign(T.x-o.x)*Math.min(900,260*reach)*dt*4;   // a little suction toward the middle
-        if(T.tk<=0){T.tk=.3;if(!inAir&&d<240*reach){const core=d<80*reach,mid=d<150*reach,dmg=(core?1:mid?.7:.35)*(1+(T.k-1.6)*.3);o.inv=0;
-          if(hit(o,p,dmg,Math.sign(o.x-T.x||1)*(core?60:120),core?-200:-90,null,.25)){if(core||mid)cdSugar(o,p);burst(o.x,o.y-120,'#ffb3e0',4,'glint');}}}}
+        if(T.tk<=0){T.tk=.3;if(!inAir&&d<240*reach){const core=d<80*reach,mid=d<150*reach,dmg=(core?.6:mid?.4:.2)*(1+(T.k-1.6)*.3);o.inv=0;
+          if(hit(o,p,dmg,Math.sign(o.x-T.x||1)*(core?60:120),core?-200:-90,null,.25)){if(core||mid)cdSugar(o,p,3);burst(o.x,o.y-120,'#ffb3e0',4,'glint');}}}}
       if(Math.random()<dt*20)G.parts.push({type:'glint',x:T.x+rnd(-120,120)*T.k/1.6,y:GY-rnd(20,360)*T.k/1.6,vx:rnd(-160,160),vy:rnd(-120,40),g:0,life:.5,max:.5,s:rnd(5,10),rot:0,vr:4,c:['#ff9ad0','#fff3a0','#8fe6ff','#c58cff'][(Math.random()*4)|0]});}}
   // sprayed candies: fly out in arcs and sting a little even far from the tornado
   G.cdBits=(G.cdBits||[]).filter(b=>{b.t+=dt;b.vy+=900*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.rot+=b.vr*dt;if(b.y>GY-8||b.t>b.life||b.x<-40||b.x>VW+40)return false;
@@ -2962,7 +2981,14 @@ function drawCdFx(p){
         if(!cpuIs(u)){const s=.7+.3*Math.abs(Math.sin(G.time*8));label('👆',u.x+u.face*70,u.y-u.d.h-30,34*s,'#fff',null,0);}}
       if(u.sugar>0&&!u.ko)cdDraw('fpoison',(G.time*10|0)%8,u.x,u.y-u.d.h*.2,.75,.55,Math.min(1,u.sugar*1.5));}}
   // the QTE ring on the caster's side: a light runs clockwise around it — follow it with a finger
-  const a=p.act;if(a&&a.type==='cdUlt'&&a.ph==='loop'&&!cpuIs(p)){const C=cdRingC(p),R=CD_RING.r;ctx.save();
+  const a=p.act;
+  // 流星雨 hint: falling arrows on the caster's half + sparkles where fingers swiped
+  if(a&&a.type==='cdMeteor'&&a.ph==='rain'&&!cpuIs(p)){const cx=p.idx===0?VW*.25:VW*.75,k=(G.time*1.6)%1;ctx.save();
+    for(let c=-1;c<=1;c++)for(let r=0;r<2;r++){const y=120+((k+r*.5)%1)*200,al=Math.sin(((k+r*.5)%1)*Math.PI)*.75;ctx.globalAlpha=al;ctx.fillStyle='#ffe1f2';
+      ctx.beginPath();ctx.moveTo(cx+c*90-18,y-12);ctx.lineTo(cx+c*90,y+8);ctx.lineTo(cx+c*90+18,y-12);ctx.lineTo(cx+c*90+18,y-2);ctx.lineTo(cx+c*90,y+18);ctx.lineTo(cx+c*90-18,y-2);ctx.closePath();ctx.fill();}
+    ctx.globalAlpha=1;if(a.t-a.rt<1.6){const s=.8+.2*Math.sin(G.time*8);label('👆',cx,170+((G.time*1.4)%1)*120,50*s,'#fff',null,0);}
+    for(const s of a.fing||[]){const age=G.time-s.t;if(age<.35){ctx.globalAlpha=1-age/.35;glow(s.x,s.y,50,'#ff9ad0',.8);}}ctx.restore();}
+  if(a&&a.type==='cdTwist'&&a.ph==='loop'&&!cpuIs(p)){const C=cdRingC(p),R=CD_RING.r;ctx.save();
     ctx.globalAlpha=.85;ctx.lineWidth=16;ctx.strokeStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.arc(C.x,C.y,R,0,7);ctx.stroke();
     ctx.setLineDash([16,14]);ctx.lineDashOffset=-G.time*60;ctx.lineWidth=6;ctx.strokeStyle='rgba(255,154,208,.75)';ctx.beginPath();ctx.arc(C.x,C.y,R,0,7);ctx.stroke();ctx.setLineDash([]);
     for(let i=0;i<3;i++){const an=a.th+.9+i*2.09,x=C.x+Math.cos(an)*R,y=C.y+Math.sin(an)*R;ctx.save();ctx.translate(x,y);ctx.rotate(an+Math.PI/2);ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-8,-9);ctx.lineTo(-8,9);ctx.closePath();ctx.fill();ctx.restore();}
@@ -2975,6 +3001,9 @@ function drawCdFx(p){
     ctx.restore();}}
 function cdDrawProj(q){const f=Math.sign(q.vx)||1,A=ANIM.candy;
   if(q.kind==='cdrain'){cdDraw('frain',clampI((G.time-q.t0)/.55*8,0,7),q.x,q.y,.62*f,.62,1);return;}
+  if(q.kind==='cdmeteor'){const tr=q.tr||[];ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+    if(tr.length>1){const t0=tr[0];const g=ctx.createLinearGradient(t0.x,t0.y,q.x,q.y);g.addColorStop(0,'rgba(255,154,208,0)');g.addColorStop(1,'rgba(255,225,245,.85)');ctx.strokeStyle=g;ctx.lineWidth=10+q.cs*14;ctx.beginPath();ctx.moveTo(t0.x,t0.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+    glow(q.x,q.y,40+q.cs*50,'#ff9ad0',.45);ctx.restore();cdDraw(q.ck,3+((G.time*10|0)%2),q.x,q.y,q.cs,q.cs,1,q.t*q.spin);return;}
   if(q.kind==='cdcandy'){ctx.save();ctx.globalCompositeOperation='lighter';glow(q.x,q.y,40+q.cs*50,'#ff9ad0',.35);ctx.restore();cdDraw(q.ck,3+((G.time*10|0)%2),q.x,q.y,q.cs,q.cs,1,q.t*q.spin);return;}
   // ribbon: a wavy pink ribbon trailing behind a bow
   const tr=q.tr||[];ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
@@ -2989,8 +3018,8 @@ function cdPose(p){const a=p.act,an=p.anim;
     case'cd0':return['atk',clampI(t/a.dur*12,0,11)];
     case'cdHammer':return['hammer',t<.58?clampI(t/.58*7,0,6):t<.72?7:t<.82?8:clampI(9+(t-.82)/.18*3,9,11)];
     case'cdRibbon':return['ribbon',clampI(t/a.dur*8,0,7)];
-    case'cdThrow':return['throw',clampI(t/a.dur*12,0,11)];
-    case'cdUlt':return a.ph==='start'?['ult',clampI(t/.75*8,0,7)]:a.ph==='loop'?['uloop',(G.time*8|0)%8]:['uend',clampI((t-a.et)/.75*8,0,7)];}}
+    case'cdMeteor':return a.ph==='start'?['throw',clampI(t/.35*3,0,2)]:a.ph==='rain'?['throw',3+((G.time*12|0)%7)]:['throw',clampI(10+(t-a.et)/.4*2,10,11)];
+    case'cdTwist':return a.ph==='start'?['ult',clampI(t/.75*8,0,7)]:a.ph==='loop'?['uloop',(G.time*8|0)%8]:['uend',clampI((t-a.et)/.75*8,0,7)];}}
   if(p.gshow>0)return['guard',0];
   if(!p.onGround)return['jump',p.vy<-500?2:p.vy<-100?3:p.vy<250?4:p.vy<600?5:6];
   if(an.land>0)return['jump',7];
@@ -3290,12 +3319,12 @@ function updPlayer(p,dt,live){
 }
 // KOF-style body blocking: fighters can't walk through each other; walking into someone shoves them slowly.
 // Jumping over is still allowed (big height difference), and grabs / throws / KO bodies are left alone.
-var ARMOR=['cdUlt','rgUlt','rgOut','rgM1','rgM2','rgM3','niUlt','liUlt','bpUlt','bpCounter','momChant','papaCast','papaRush','fairyUlt','iceCast','bsUlt','xmUlt','tpUlt','saboUlt','saboArm','saboThrow','gmDome','gmUlt','blueUlt','ttUlt','iceRub','fairyStar','knightStorm','beastSpin','ultLeap','knightLand','knightDrop','iceCast','beastUlt','uncleCharge','uncleKick','uncleHold','uncleThrow','momRoar','papaCast','papaRush','fairyUlt'];
+var ARMOR=['cdMeteor','rgUlt','rgOut','rgM1','rgM2','rgM3','niUlt','liUlt','bpUlt','bpCounter','momChant','papaCast','papaRush','fairyUlt','iceCast','bsUlt','xmUlt','tpUlt','saboUlt','saboArm','saboThrow','gmDome','gmUlt','blueUlt','ttUlt','iceRub','fairyStar','knightStorm','beastSpin','ultLeap','knightLand','knightDrop','iceCast','beastUlt','uncleCharge','uncleKick','uncleHold','uncleThrow','momRoar','papaCast','papaRush','fairyUlt'];
 var CLEANUP=['gmRide','gmToss','iceDash','uncle1','knight3'];
-var ULT_ALL=['cdUlt','rgUlt','niUlt','liUlt','bpUlt','bsUlt','xmUlt','tpUlt','saboUlt','gmUlt','blueUlt','ttUlt','iceRub','iceCast','fairyStar','fairyUlt','knightStorm','beastSpin','beastUlt','ultLeap','knightLand','uncleCharge','uncleKick','momChant','momRoar','papaCast','papaRush'];
+var ULT_ALL=['cdMeteor','rgUlt','niUlt','liUlt','bpUlt','bsUlt','xmUlt','tpUlt','saboUlt','gmUlt','blueUlt','ttUlt','iceRub','iceCast','fairyStar','fairyUlt','knightStorm','beastSpin','beastUlt','ultLeap','knightLand','uncleCharge','uncleKick','momChant','momRoar','papaCast','papaRush'];
 // is this fighter in the middle of their own ult (or does their ult storm still roam the stage)?
 function ultBusy(o){return !!(o.mech||(o.act&&ULT_ALL.includes(o.act.type))||(G.storms&&G.storms.some(st=>st.o===o&&!st.fade&&st.life>.4)));}
-var ULT_ACTS=['cdUlt','rgUlt','rgM3','niUlt','liUlt','bpUlt','bsUlt','xmUlt','tpUlt','saboUlt','gmUlt','blueUlt','ttUlt','iceRub','fairyStar','knightStorm','beastSpin','ultLeap','knightLand'];
+var ULT_ACTS=['cdMeteor','rgUlt','rgM3','niUlt','liUlt','bpUlt','bsUlt','xmUlt','tpUlt','saboUlt','gmUlt','blueUlt','ttUlt','iceRub','fairyStar','knightStorm','beastSpin','ultLeap','knightLand'];
 var NOPUSH=['rgM3','liUlt','li1','bpX','bpCounter','bpWheel','bsUlt','bsSpin','bsSpinUp','xmUlt','tpUlt','saboArm','saboThrow','saboUlt','gmToss','knightStorm','beastSpin','iceRub','fairyStar','tt1','tt3','ttStab','ttUlt','blueUlt','uncle1','uncleThrow','uncleHold','papa3','papaRush'];
 function pushApart(){const [a,b]=G.players;if(!a||!b||a.ko||b.ko||a.grabbed>=0||b.grabbed>=0)return;
   if((a.act&&NOPUSH.includes(a.act.type))||(b.act&&NOPUSH.includes(b.act.type)))return;
@@ -3723,7 +3752,7 @@ function drawProj(q){
   if(q.kind==='btop'){drawTrail(q,q.red?'#ff6a2a':'#3f9fff',30);ctx.save();ctx.translate(q.x,q.y);ctx.scale(.62,.62);ctx.translate(-q.x,-q.y);drawTopDisk(q.x,q.y,q.red,q.t*40);ctx.restore();return;}
   if(q.kind==='lishot'){liDrawShot(q);return;}
   if(q.kind==='rgshot'||q.kind==='rgcan'){rgDrawProj(q);return;}
-  if(q.kind==='cdrain'||q.kind==='cdcandy'||q.kind==='cdrib'){cdDrawProj(q);return;}
+  if(q.kind==='cdrain'||q.kind==='cdcandy'||q.kind==='cdrib'||q.kind==='cdmeteor'){cdDrawProj(q);return;}
   if(q.kind==='liroar'){liDrawRoar(q);return;}
   if(q.kind==='bpspear'){bpDrawSpear(q);return;}
   if(q.kind==='bpdragon'){bpDrawDragon(q);return;}
@@ -4077,7 +4106,7 @@ function rebuildCanvas(){const n=document.createElement('canvas');n.id='cv';C.re
 C.addEventListener('contextlost',e=>e.preventDefault());
 var lostCheck=0;
 // safety net: a gesture layer covers the touch pads, so hide any layer whose move is no longer running (e.g. the move was interrupted by a hit)
-var LAYER_OWNER={cdUltL:a=>a.type==='cdUlt'&&a.ph==='loop',fairyHeartL:a=>a.type==='fairy1'&&a.ph==='gather',liUltL:a=>a.type==='liUlt'&&a.ph==='drive',bpHookL:a=>a.type==='bpDragon'&&a.ph==='hook',bpUltL:a=>a.type==='bpUlt'&&a.ph==='charge',bsLayer:a=>a.type==='bsSpin'||a.type==='bsSpinUp',bsUltL:a=>a.type==='bsUlt'&&(a.ph==='rage'||(a.ph==='fin'&&!a.bite)),xmLayer:a=>a.type==='xmUlt'&&a.ph==='spin',gmLayer:a=>a.type==='gmUlt',roarLayer:a=>a.type==='momRoar',saboLayer:a=>a.type==='saboUlt',tpLayer:a=>a.type==='tpUlt'&&a.ph==='count',tpNeedleL:a=>a.type==='tpNeedle'&&a.ph==='aim'};
+var LAYER_OWNER={cdTwL:a=>a.type==='cdTwist'&&a.ph==='loop',cdMetL:a=>a.type==='cdMeteor'&&a.ph==='rain',fairyHeartL:a=>a.type==='fairy1'&&a.ph==='gather',liUltL:a=>a.type==='liUlt'&&a.ph==='drive',bpHookL:a=>a.type==='bpDragon'&&a.ph==='hook',bpUltL:a=>a.type==='bpUlt'&&a.ph==='charge',bsLayer:a=>a.type==='bsSpin'||a.type==='bsSpinUp',bsUltL:a=>a.type==='bsUlt'&&(a.ph==='rage'||(a.ph==='fin'&&!a.bite)),xmLayer:a=>a.type==='xmUlt'&&a.ph==='spin',gmLayer:a=>a.type==='gmUlt',roarLayer:a=>a.type==='momRoar',saboLayer:a=>a.type==='saboUlt',tpLayer:a=>a.type==='tpUlt'&&a.ph==='count',tpNeedleL:a=>a.type==='tpNeedle'&&a.ph==='aim'};
 function layerWatch(){const live=G.mode==='fight'||G.mode==='ko';
   for(const id in LAYER_OWNER){const L=document.getElementById(id);if(!L||L.hidden)continue;if(!live||!G.players.some(p=>p.act&&LAYER_OWNER[id](p.act)))gHide(id);}
   // older full-screen layers: only clear after the owner has had no move for a while (some finish a beat after the move)
@@ -4103,6 +4132,7 @@ var ICO={
  cdrain:'<path d="M6 30c6-14 16-18 24-20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/><circle cx="33" cy="12" r="6" fill="#fff"/><path d="M27 12l-5-4v8zM39 12l5-4v8z" fill="#fff"/><circle cx="38" cy="30" r="5" fill="#fff"/><circle cx="24" cy="38" r="4" fill="#fff"/><path d="M14 18l2 5 5 0-4 3 2 5-5-3-4 3 2-5-4-3h5z" fill="#fff"/>',
  cdhammer:'<rect x="6" y="8" width="26" height="16" rx="5" fill="#fff"/><path d="M12 9v14M19 9v14M26 9v14" stroke="#ff5fb7" stroke-width="2.4"/><path d="M19 24l10 20" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M34 34l6-4M36 40l8 0M33 44l5 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
  cdbow:'<path d="M24 22L8 12v22zM24 22l16-10v22z" fill="#fff"/><circle cx="24" cy="22" r="5" fill="#fff" stroke="#ff5fb7" stroke-width="2"/><path d="M22 27l-6 16M26 27l6 16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+ cdmeteor:'<path d="M30 6L12 30M38 12L22 34M44 22L32 40" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><circle cx="11" cy="32" r="6" fill="#fff"/><circle cx="21" cy="37" r="4.5" fill="#fff"/><circle cx="31" cy="42" r="3.5" fill="#fff"/><path d="M4 44h40" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>',
  cdthrow:'<path d="M4 42C10 26 20 20 30 20" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 4"/><circle cx="10" cy="32" r="3" fill="#fff"/><circle cx="18" cy="24" r="4.5" fill="#fff"/><circle cx="29" cy="18" r="6" fill="#fff"/><circle cx="41" cy="12" r="7.5" fill="#fff"/><path d="M36 12a5 5 0 0 1 10 0" fill="none" stroke="#ff5fb7" stroke-width="2"/>',
  cdtwister:'<path d="M6 8h36M10 16h28M14 24h20M18 32h12M21 40h6" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="30" r="4" fill="#fff"/><circle cx="7" cy="28" r="3.5" fill="#fff"/><circle cx="36" cy="42" r="3" fill="#fff"/>',
  hadou:'<circle cx="29" cy="24" r="12" fill="#fff"/><path d="M29 16a8 8 0 1 1-7 11" fill="none" stroke="#2a6cff" stroke-width="3" stroke-linecap="round"/><path d="M3 17h10M1 24h11M3 31h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>',
@@ -4185,7 +4215,7 @@ snowflake:'<g stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M
  skate:'<path d="M30 8l-8 14h10l-4 10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 38h30q4 0 4-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M44 18H36M44 26H38" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
  icewing:'<path d="M24 26C14 8 6 10 4 16s6 14 20 10zM24 26C34 8 42 10 44 16s-6 14-20 10z" fill="#fff"/><path d="M24 26v16" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M18 38l6 6 6-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
  ball:'<circle cx="24" cy="24" r="18" fill="#fff"/><path d="M24 15l7 5-3 8h-8l-3-8z" fill="#1a1a24"/><path d="M24 6v9M31 20l9-3M28 28l5 8M20 28l-5 8M17 20l-9-3" stroke="#1a1a24" stroke-width="2"/>'};
-var SKILL_ICONS={candy:['cdrain','cdhammer','cdbow','cdthrow','cdtwister'],ranger:['hadou','dpfist','aircombo','laser','mech'],nini:['nfloor','napple','ncape','nfinger','nwolf'],lion:['lblade','dash','slashes','sound','lionfire'],pirate:['spear','skullx','kick','dragon','javelin'],shark:['claw','banana','spiral','fin','sharkbite'],mermaid:['bubbles','fish','bigbub','tail','vortex'],tpgma:['cane','bow','wheel','syringe','palm'],sabo:['fist','spin','grab','dash','stars'],grandma:['wokspat','wokdome','flame','wokcar','dishes'],tt:['rapier','dash','slashes','spin','stars'],blue:['fist','bolt','gun','meteor','fists'],beast:['slashes','xslash','flame','wave','top'],knight:['scythe','spin','moon','shield','bolt'],fairy:['heart','hearts','tornado','heal','stars'],papa:['fan','fan','slashes','meteor','lips'],mom:['drop','knife','car','smile','sound'],uncle:['fist','dash','swirl','grab','ball'],ice:['snowflake','snowman','skate','icewing','tornado']};
+var SKILL_ICONS={candy:['cdrain','cdhammer','cdbow','cdtwister','cdmeteor'],ranger:['hadou','dpfist','aircombo','laser','mech'],nini:['nfloor','napple','ncape','nfinger','nwolf'],lion:['lblade','dash','slashes','sound','lionfire'],pirate:['spear','skullx','kick','dragon','javelin'],shark:['claw','banana','spiral','fin','sharkbite'],mermaid:['bubbles','fish','bigbub','tail','vortex'],tpgma:['cane','bow','wheel','syringe','palm'],sabo:['fist','spin','grab','dash','stars'],grandma:['wokspat','wokdome','flame','wokcar','dishes'],tt:['rapier','dash','slashes','spin','stars'],blue:['fist','bolt','gun','meteor','fists'],beast:['slashes','xslash','flame','wave','top'],knight:['scythe','spin','moon','shield','bolt'],fairy:['heart','hearts','tornado','heal','stars'],papa:['fan','fan','slashes','meteor','lips'],mom:['drop','knife','car','smile','sound'],uncle:['fist','dash','swirl','grab','ball'],ice:['snowflake','snowman','skate','icewing','tornado']};
 var svgI=n=>`<svg viewBox="0 0 48 48" aria-hidden="true">${ICO[n]||''}</svg>`;
 var padEls=[0,1].map(i=>document.getElementById('pad'+i));
 function buildPads(){padEls.forEach((el,i)=>{const d=CHARS[G.picks[i]];el.style.setProperty('--c',d.color);
