@@ -935,7 +935,7 @@ const ACTS={
   // 普攻 藍色波動拳: a blue fireball flies straight ahead
   rg0:{dur:.62,at:0,slow:0,lock:true,fire(p){p.act.n=0;},tick(p){const a=p.act,f=p.face;p.vx=0;
       if(!a.n&&a.t>=.36){a.n=1;rgFx('fhit',p.x+f*62,p.y-80,.5,f,.2);
-        shoot(p,{kind:'rgshot',x:p.x+f*85,y:p.y-80,vx:f*820,vy:0,r:44,dmg:4.5,kbx:f*260,kby:-200,life:1.5,pw:2,t0:G.time,pop:q=>rgFx('fhit',q.x,q.y,.9,f,.3)});
+        shoot(p,{kind:'rgshot',x:p.x+f*85,y:p.y-80,vx:f*820,vy:0,r:44,dmg:4.5,kbx:f*260,kby:-200,life:1.5,pw:1,t0:G.time,pop:q=>rgFx('fhit',q.x,q.y,.9,f,.3)});
         play('emagic',.55,1.45);tone(900,.06,'sawtooth',1800,.04);}}},
   // 招式1 藍色昇龍拳: rising uppercut in blue flame. Tap again for the next stage (3 stages), each one higher
   rgDP:{dur:99,at:0,slow:0,lock:true,fire(p){const a=p.act;a.st=0;a.s0=0;a.up=0;a.hn=0;},
