@@ -363,8 +363,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #select .cslot:not(.on) img{filter:brightness(.94) saturate(.96)}
 #select .cslot::before{inset:-.25vh;padding:.25vh;border-radius:1.2vh}
 #select .cslot .gm{display:none}
-#select .cslot .fx{background:linear-gradient(to top,rgba(6,3,22,.85),transparent 42%);box-shadow:none}
-#select .cslot .cn{left:0;right:0;bottom:3%;background:none;font-size:1.65vh;letter-spacing:0}
+#select .cslot .fx{background:none;box-shadow:none}
+#select .cslot.on .fx{background:none;box-shadow:inset 0 0 1.2vh color-mix(in srgb,var(--pc) 60%,transparent)}
 #select .cslot .tag1{top:-.7vh!important}
 #select .cslot .tnum{right:4%;bottom:auto;top:5%}
 #select .rndBtn{right:auto;top:auto;padding:0;border-radius:1.2vh;border:.25vh solid #ffd25a;font-size:4.6vh;background:radial-gradient(circle at 50% 35%,#7a4ae0,#1a0d44)}
@@ -4121,12 +4121,12 @@ function camApply(c,k=1){const z=1+(CAM.z-1)*k,hw=VW/2/z,x=Math.max(hw,Math.min(
 // per stage: rim light colour, shade colour, floor reflection strength
 var LIGHT=[['#cfe8ff','#3c55c8',.3],['#ffe6f0','#b0567e',.16],['#fff2c4','#3f6a4a',.14],['#ffcf8a','#8a3f3a',.26],['#e8f4ff','#3a56a8',.24],['#ffe2ae','#7a4a3a',.22],['#b8d8ff','#1f3448',.2],['#8fe0ff','#12506e',.2],['#b4f6ff','#2a6c98',.24],['#ffb877','#6a2f4e',.12],['#ffe8b4','#5a6a58',.12],['#d9a0ff','#43206a',.2],['#cfdcff','#4a3f6a',.26],['#8fdcff','#17405e',.24],['#ffd0a0','#5a4a52',.14]];
 // living parts of each picture, in fractions of the picture: glow [x,y,radius,colour,mode] f=flame p=slow pulse z=electric; water [x0,y0,x1,y1,sway]
-var BLOOM=[.3,.25,.6,.9,.45,.5,1,1,.6,1,.6,1,.8,.9,.6];
+var BLOOM=[.3,.25,.6,.9,.12,.5,1,1,.6,1,.6,1,.8,.9,.6];
 var LIVE=[{g:[[.2,.2,.16,'#39ffb0','p'],[.45,.3,.16,'#b070ff','p'],[.645,.18,.09,'#dfeaff','p'],[.105,.24,.05,'#bfe6ff','f'],[.895,.24,.05,'#bfe6ff','f']]},
  {g:[[.2,.2,.16,'#ffe2b0','p'],[.115,.15,.05,'#ffc36a','f'],[.905,.17,.05,'#ffc36a','f']],w:[[.56,.41,.68,.54,1.4]]},
  {g:[[.08,.33,.06,'#ffb040','f'],[.96,.33,.06,'#ffb040','f'],[.12,.42,.035,'#ffb040','f'],[.935,.42,.035,'#ffb040','f']],w:[[.77,.36,.83,.54,1.2]]},
  {g:[[.055,.19,.06,'#ff8a3a','f'],[.94,.19,.06,'#ff8a3a','f'],[.865,.04,.05,'#ff8a3a','f'],[.125,.04,.05,'#ff8a3a','f'],[.5,.44,.13,'#ffb850','p'],[.8,.3,.12,'#ffcf7a','p']]},
- {g:[[.5,.35,.12,'#dff4ff','p'],[.5,.56,.08,'#ffffff','p']],w:[[.1,.2,.18,.53,1.4],[.83,.22,.9,.53,1.4]]},
+ {g:[[.5,.35,.08,'#7fb8ff','p']],w:[[.1,.2,.18,.53,1.4],[.83,.22,.9,.53,1.4]]},
  {g:[[.07,.36,.07,'#ff8a2a','f'],[.945,.36,.07,'#ff8a2a','f'],[.03,.1,.05,'#ff8a2a','f'],[.96,.1,.05,'#ff8a2a','f'],[.23,.44,.035,'#ff8a2a','f'],[.78,.44,.035,'#ff8a2a','f'],[.5,.48,.06,'#fff0c0','p']]},
  {g:[[.08,.33,.05,'#ff9a3a','f'],[.96,.32,.05,'#ff9a3a','f'],[.17,.56,.035,'#ff9a3a','f'],[.26,.07,.08,'#dfeaff','p']],w:[[.2,.485,.8,.57,2.4]],rain:1,bolt:1},
  {g:[[.075,.13,.09,'#5fd0ff','z'],[.935,.13,.09,'#5fd0ff','z'],[.335,.64,.045,'#ffb040','f'],[.67,.64,.045,'#ffb040','f'],[.69,.1,.05,'#6affff','p']],w:[[.13,.06,.42,.44,1.6]]},
@@ -4383,8 +4383,8 @@ function halfHTML(i){const d=CHARS[G.picks[i]],P=i?'2P':'1P';
   return `<div class="stage"><img class="sbg" src="${SELFULL}" alt="">
   <div class="frame"><div class="fglow"></div><img class="fbody" src="${SRC[d.key]}" alt="" style="--fx:${facing(d.key,i?-1:1)}"></div>
   <div class="banner"><b class="pb">${P}</b><span>${esc(d.name)}</span></div>
-  ${SLOT_K.map((k,n)=>{const c=SLOT[n],on=G.picks[i]===k,nm=k==='random'?'隨機':CHARS[k].name.replace(/^.*-/,'');
-    return `<button class="cslot${on?' on':''}" data-k="${k}" aria-label="${esc(k==='random'?'隨機':CHARS[k].name)}" style="--cc:${CHARS[k]?CHARS[k].color:'#ffd25a'};left:${c[0]}%;top:${c[1]}%;width:${c[2]}%;height:${c[3]}%"><img src="${FACEIMG[k]||CARD[k]}" alt=""><i class="fx"></i>${on?'<i class="sh"></i>':''}<i class="gm a"></i><i class="gm b"></i><i class="gm c"></i><i class="gm d"></i><span class="cn">${esc(nm)}</span>${on?`<b class="tag1">${P}</b>`:''}</button>`;}).join('')}
+  ${SLOT_K.map((k,n)=>{const c=SLOT[n],on=G.picks[i]===k;
+    return `<button class="cslot${on?' on':''}" data-k="${k}" aria-label="${esc(k==='random'?'隨機':CHARS[k].name)}" style="--cc:${CHARS[k]?CHARS[k].color:'#ffd25a'};left:${c[0]}%;top:${c[1]}%;width:${c[2]}%;height:${c[3]}%"><img src="${FACEIMG[k]||CARD[k]}" alt=""><i class="fx"></i>${on?'<i class="sh"></i>':''}<i class="gm a"></i><i class="gm b"></i><i class="gm c"></i><i class="gm d"></i>${on?`<b class="tag1">${P}</b>`:''}</button>`;}).join('')}
   <div class="tchips">${[0,1].map(n=>`<button class="tchip" data-n="${n}"><img alt=""><b>${n+1}</b></button>`).join('')}</div>
   <button class="helper" aria-pressed="${G.helper[i]}">小幫手 ${G.helper[i]?'開':'關'}</button><button class="rndBtn" aria-label="隨機" style="left:${SLOT[19][0]}%;top:${SLOT[19][1]}%;width:${SLOT[19][2]}%;height:${SLOT[19][3]}%">🎲</button>${i?'<button class="cpuBtn"></button>':''}
   <button class="ready">${G.ready[i]?'取消':'準備好了'}</button><div class="stamp">${i&&G.cpu?'CPU':'READY!'}</div></div>`;}
